@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Francisco Ferreira, HVAC design</title>
+<meta name="claude:search" content="Prototype portfolio website for a mechanical engineer who designs HVAC systems for buildings. It has an interactive duct plan with supply, return and extract layers, services, a project process, sample projects and contact details. Styled like a clean engineering drawing.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f8fa;--card:#fff;--ink:#102a3c;--soft:#4c6272;--line:#c5d3dd;--sup:#0a6fc2;--ret:#b0456a;--ext:#8a6a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1c28;--card:#122634;--ink:#e6f0f7;--soft:#a3b8c7;--line:#2b4659;--sup:#62b4f5;--ret:#ee8fae;--ext:#e3bd4f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1c28;--card:#122634;--ink:#e6f0f7;--soft:#a3b8c7;--line:#2b4659;--sup:#62b4f5;--ret:#ee8fae;--ext:#e3bd4f}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
+.w{max-width:1060px;margin:auto;padding:0 24px}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);max-width:15ch}h2{font-size:2.2rem}h3{font-size:1.4rem}
+p{margin:0 0 1em;max-width:65ch;color:var(--soft)}
+a{color:var(--sup)}a:focus-visible,button:focus-visible{outline:3px solid var(--sup);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+header strong{font:700 1.3rem "Barlow Semi Condensed",sans-serif}
+nav{display:flex;gap:20px}nav a{color:var(--ink);text-decoration:none}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.hero{border:0;padding-top:40px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);padding:11px 20px;text-decoration:none;font-weight:600}
+.plan{background:var(--card);border:2px solid var(--ink);margin-top:36px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;padding:12px;border-bottom:1px solid var(--line)}
+button{font:600 1rem "Source Sans 3",sans-serif;background:none;color:var(--ink);border:2px solid var(--c);padding:6px 14px;cursor:pointer}
+button::before{content:"";display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--c)}
+button[aria-pressed="false"]{border-color:var(--line);opacity:.65}
+.scroll{overflow-x:auto}svg{display:block;width:100%;min-width:600px}
+svg text{fill:var(--soft);font-size:14px}
+.duct{fill:none;stroke-width:9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.svc{border-top:4px solid var(--ink);padding-top:14px}
+ol{padding:0;margin:0;list-style-position:inside}ol li{padding:14px 0;border-bottom:1px solid var(--line);font-weight:600}
+ol span{display:block;font-weight:400;color:var(--soft)}
+.proj{background:var(--card);border:1px solid var(--line);padding:22px}
+.note{border:2px dashed var(--line);padding:2px 8px;font-size:.9rem;display:inline-block}
+footer{padding:24px 0;border-top:1px solid var(--line);color:var(--soft);font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="w"><strong>Francisco Ferreira</strong>
+<nav><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></header>
+<main class="w">
+<section class="hero">
+<h1>HVAC design for buildings that feel right</h1>
+<p>I’m a mechanical engineer designing heating, ventilation and air conditioning, from the first load calculation to support on site.</p>
+<a class="btn" href="#contact">Discuss your project</a>
+<div class="plan">
+<div class="tools" role="group" aria-label="Show or hide systems">
+<button style="--c:var(--sup)" data-l="sup" aria-pressed="true">Supply air</button>
+<button style="--c:var(--ret)" data-l="ret" aria-pressed="true">Return air</button>
+<button style="--c:var(--ext)" data-l="ext" aria-pressed="true">Extract</button>
+</div>
+<div class="scroll"><svg viewBox="0 0 960 360" role="img" aria-label="Illustrative office floor plan with air ducts">
+<g fill="none" stroke="var(--ink)" stroke-width="3"><path d="M20 20H940V340H20Z M300 20V130 M300 190V340 M660 20V130 M660 190V340 M800 190H940"/></g>
+<rect x="40" y="145" width="100" height="70" fill="none" stroke="var(--ink)" stroke-width="2"/>
+<text x="68" y="185">AHU</text><text x="40" y="45">Open office</text><text x="320" y="45">Meeting rooms</text><text x="680" y="45">Break area</text><text x="820" y="325">Toilets</text>
+<g id="sup" class="duct" stroke="var(--sup)"><path d="M140 160H760 M220 160V80 M480 160V80 M760 160V80"/><path stroke-width="22" stroke-dasharray="22 500" d="M209 80H240 M469 80H500 M749 80H780"/></g>
+<g id="ret" class="duct" stroke="var(--ret)"><path d="M140 200H600 M220 200V280 M480 200V280"/><path stroke-width="22" d="M209 280H231 M469 280H491"/></g>
+<g id="ext" class="duct" stroke="var(--ext)"><path d="M870 270V110H940"/><path stroke-width="22" d="M859 270H881"/></g>
+</svg></div>
+</div>
+<p><small>Illustrative layout, not a real project.</small></p>
+</section>
+
+<section id="services"><h2>Services</h2><div class="grid">
+<div class="svc"><h3>System design</h3><p>Load calculations, system selection, duct and pipe sizing, and coordinated drawings.</p></div>
+<div class="svc"><h3>Energy performance</h3><p>Heat pumps, heat recovery and controls that cut consumption without giving up comfort.</p></div>
+<div class="svc"><h3>Site support</h3><p>Tender documents, review of contractor submissions, site visits and commissioning.</p></div>
+</div></section>
+
+<section><h2>How a project runs</h2><ol>
+<li>Brief and survey<span>We agree on how the building is used, the budget and the constraints.</span></li>
+<li>Concept<span>You compare system options on cost, space and energy use.</span></li>
+<li>Detailed design<span>Drawings and specifications, coordinated with architecture and structure.</span></li>
+<li>Construction and handover<span>Questions answered on site, systems tested and documented.</span></li>
+</ol></section>
+
+<section id="projects"><h2>Selected projects</h2>
+<p class="note">Sample entries to be replaced with real projects</p>
+<div class="grid">
+<div class="proj"><h3>Office refurbishment</h3><p>New ventilation with heat recovery in an occupied building. Location, area and role go here.</p></div>
+<div class="proj"><h3>Residential building</h3><p>Heat pumps for heating, cooling and hot water. Number of homes and result go here.</p></div>
+<div class="proj"><h3>Restaurant kitchen</h3><p>Extraction and make-up air in a tight ceiling space. Challenge and solution go here.</p></div>
+</div></section>
+
+<section id="contact"><h2>Tell me about your building</h2>
+<p>Send the location, type of building, approximate area and your timeline.</p>
+<a class="btn" href="https://www.linkedin.com/in/francisconferreira/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+<p style="margin-top:16px"><span class="note">Add email and phone here</span></p></section>
+</main>
+<footer class="w">Website prototype. Text and projects are placeholders until confirmed.</footer>
+<script>
+document.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.getElementById(b.dataset.l).style.display=on?'':'none'}});
+</script>
+</body>
+</html>
